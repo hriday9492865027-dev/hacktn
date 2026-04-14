@@ -1,0 +1,619 @@
+/* ==========================================================================
+   1. VARIABLES & DESIGN TOKENS
+   ========================================================================== */
+:root {
+    --bg-deep: #0a0a0a;
+    --bg-card: rgba(18, 18, 18, 0.7);
+    --text-primary: #f5f5f5;
+    --text-muted: #a0a0a0;
+    
+    /* Theme Colors */
+    --tanjiro-seafoam: #4ADE80;
+    --zenitsu-yellow: #FBBF24;
+    --rengoku-red: #EF4444;
+    --border-glass: rgba(255, 255, 255, 0.1);
+    
+    /* Fonts */
+    --font-heading: 'Shojumaru', cursive;
+    --font-body: 'Noto Sans JP', sans-serif;
+    
+    /* Transitions */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   2. MODERN RESET
+   ========================================================================== */
+html, * {
+    cursor: none !important;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+body, a, button, input, select, textarea {
+    cursor: none !important;
+}
+
+/* Custom Large Cursor */
+.cursor-follower {
+    position: fixed;
+    width: 35px; /* Increased size */
+    height: 35px; /* Increased size */
+    background-image: url('assets/cursor.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s ease-out;
+    transform: translate(-50%, -50%);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--bg-deep);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--tanjiro-seafoam);
+    border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--zenitsu-yellow);
+}
+
+/* ==========================================================================
+   3. TYPOGRAPHY
+   ========================================================================== */
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    text-transform: uppercase;
+}
+
+.section-title {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: 3rem;
+    color: var(--text-primary);
+    letter-spacing: 2px;
+}
+
+/* ==========================================================================
+   4. LAYOUT COMPONENTS
+   ========================================================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    position: relative;
+}
+
+/* Navigation */
+#navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    padding: 20px 0;
+    transition: var(--transition-smooth);
+}
+
+#navbar.scrolled {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-glass);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 40px;
+}
+
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    text-decoration: none;
+    color: var(--text-primary);
+}
+
+.logo .accent {
+    color: var(--tanjiro-seafoam);
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-primary);
+    font-size: 0.9rem;
+    font-weight: 700;
+    transition: var(--transition-smooth);
+    position: relative;
+}
+
+.nav-links a:hover {
+    color: var(--zenitsu-yellow);
+    text-shadow: 0 0 10px var(--zenitsu-yellow);
+}
+
+/* ==========================================================================
+   5. HERO SECTION
+   ========================================================================== */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+}
+
+#particles-js {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    cursor: url('assets/cursor.png'), auto;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 0 20px;
+}
+
+.main-title {
+    font-size: clamp(3rem, 10vw, 7rem);
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+    text-shadow: 0 0 20px rgba(255, 255, 255, 0.3), 0 0 40px rgba(74, 222, 128, 0.2);
+}
+
+.hackathon-dates {
+    font-family: var(--font-heading);
+    color: var(--zenitsu-yellow);
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+.tagline {
+    font-size: 1.2rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    color: var(--text-muted);
+}
+
+/* Thunder Button */
+.thunder-btn {
+    display: inline-block;
+    padding: 15px 40px;
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--zenitsu-yellow);
+    text-decoration: none;
+    border: 2px solid var(--zenitsu-yellow);
+    background: transparent;
+    border-radius: 4px;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.thunder-btn:hover {
+    transform: scale(1.05);
+    background: var(--zenitsu-yellow);
+    color: var(--bg-deep);
+    box-shadow: 0 0 20px var(--zenitsu-yellow);
+    animation: thunder-pulse 1.5s infinite;
+}
+
+@keyframes thunder-pulse {
+    0% { box-shadow: 0 0 10px var(--zenitsu-yellow); }
+    50% { box-shadow: 0 0 30px var(--zenitsu-yellow); }
+    100% { box-shadow: 0 0 10px var(--zenitsu-yellow); }
+}
+
+/* ==========================================================================
+   6. ABOUT / RULES SECTION
+   ========================================================================== */
+.about-section {
+    padding: 100px 0;
+    background: transparent;
+    position: relative;
+}
+
+.rules-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    position: relative;
+    z-index: 2;
+}
+
+.info-card {
+    background: var(--bg-card);
+    padding: 40px;
+    border-radius: 12px;
+    border: 1px solid var(--border-glass);
+    backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+}
+
+.info-card:hover {
+    border-color: var(--rengoku-red);
+    transform: translateY(-10px);
+}
+
+.card-icon {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.info-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    color: var(--rengoku-red);
+}
+
+/* ==========================================================================
+   7. REGISTRATION SECTION
+   ========================================================================== */
+/* Slayer Marks Styling */
+.slayer-mark {
+    position: absolute;
+    background-color: #cc0000;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 1;
+    animation: markBreath 4s infinite ease-in-out;
+}
+
+.mark-flame {
+    top: 100px;
+    left: 40px;
+    width: 150px;
+    height: 150px;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 C60 20 80 30 80 50 C80 80 50 100 20 80 C20 60 40 50 50 30 Z"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 0 C60 20 80 30 80 50 C80 80 50 100 20 80 C20 60 40 50 50 30 Z"/></svg>');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    transform: rotate(-10deg);
+}
+
+.mark-swirl {
+    bottom: 120px;
+    right: 50px;
+    width: 200px;
+    height: 200px;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="black" stroke-width="2"/><circle cx="50" cy="50" r="25" fill="none" stroke="black" stroke-width="2"/><path d="M50 20 Q70 50 50 80" fill="none" stroke="black" stroke-width="2"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="black" stroke-width="2"/><circle cx="50" cy="50" r="25" fill="none" stroke="black" stroke-width="2"/><path d="M50 20 Q70 50 50 80" fill="none" stroke="black" stroke-width="2"/></svg>');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    transform: rotate(15deg);
+}
+
+.mark-crag {
+    bottom: 50%;
+    left: 40%;
+    width: 250px;
+    height: 250px;
+    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10 10 L30 40 L10 70 M40 10 L60 50 L40 90 M70 10 L90 40 L70 80" fill="none" stroke="black" stroke-width="3"/></svg>');
+    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10 10 L30 40 L10 70 M40 10 L60 50 L40 90 M70 10 L90 40 L70 80" fill="none" stroke="black" stroke-width="3"/></svg>');
+    mask-size: contain;
+    mask-repeat: no-repeat;
+    opacity: 0.1;
+}
+
+@keyframes markBreath {
+    0%, 100% { opacity: 0.15; transform: scale(1) rotate(var(--rot, 0deg)); }
+    50% { opacity: 0.25; transform: scale(1.05) rotate(var(--rot, 0deg)); }
+}
+
+.registration-section {
+    padding: 100px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: transparent;
+}
+
+.enlistment-wrapper {
+    max-width: 900px;
+    width: 100%;
+    background-color: #f8f4e3; /* Parchment color */
+    background-image: url('https://www.transparenttextures.com/patterns/natural-paper.png');
+    padding: 60px;
+    border: 2px solid #2a2a2a;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 0 100px rgba(0,0,0,0.05);
+    position: relative;
+    color: #1a1a1a;
+    z-index: 2;
+}
+
+/* Red Stamp Effect */
+.stamp {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    border: 4px solid #cc0000;
+    color: #cc0000;
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    padding: 10px 20px;
+    text-transform: uppercase;
+    transform: rotate(15deg);
+    opacity: 0.8;
+    background: rgba(204, 0, 0, 0.05);
+    pointer-events: none;
+    user-select: none;
+    z-index: 3;
+}
+
+.enlistment-header {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border-bottom: 2px solid #2a2a2a;
+    padding-bottom: 20px;
+    margin-bottom: 40px;
+}
+
+.corps-logo {
+    font-size: 3rem;
+    color: #1a1a1a;
+}
+
+.enlistment-header h1 {
+    font-size: 1.8rem;
+    margin: 0;
+    color: #1a1a1a;
+    letter-spacing: 1px;
+}
+
+.enlistment-header p {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #555;
+    margin: 5px 0 0 0;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px 40px;
+}
+
+.form-grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 30px 40px;
+    margin-top: 20px;
+}
+
+.field-box.full-width {
+    grid-column: span 2;
+}
+
+.section-divider {
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: #cc0000;
+    margin: 40px 0 20px 0;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed #ccc;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.member-section {
+    padding-top: 20px;
+    border-top: 2px solid #eee;
+    margin-top: 40px;
+    animation: fadeIn 0.5s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.field-box {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.field-box label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #333;
+    letter-spacing: 0.5px;
+}
+
+.field-box input, 
+.field-box select {
+    background: transparent;
+    border: none;
+    border-bottom: 2px solid #2a2a2a;
+    padding: 8px 0;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: #111;
+    font-weight: 500;
+    width: 100%;
+}
+
+.field-box input:focus, 
+.field-box select:focus {
+    outline: none;
+    border-bottom-color: #cc0000;
+}
+
+.field-box input::placeholder {
+    color: #aaa;
+    font-size: 0.8rem;
+}
+
+.form-footer {
+    margin-top: 50px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.enlist-btn {
+    background: #cc0000;
+    color: #fff;
+    border: none;
+    padding: 15px 40px;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    box-shadow: 4px 4px 0 #000;
+}
+
+.enlist-btn:hover {
+    background: #b30000;
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 #000;
+}
+
+.enlist-btn:active {
+    transform: translate(0, 0);
+    box-shadow: 2px 2px 0 #000;
+}
+
+/* ==========================================================================
+   8. CHARACTER IMAGES
+   ========================================================================== */
+.char-img {
+    position: absolute;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 0 20px rgba(0,0,0,0.5));
+}
+
+.tanjiro-img {
+    bottom: -10px;
+    right: -100px;
+    width: 600px;
+}
+
+.rengoku-img {
+    top: 50%;
+    left: -250px;
+    transform: translateY(-50%);
+    width: 450px;
+}
+
+.nezuko-img {
+    bottom: 50px;
+    right: -250px;
+    width: 350px;
+}
+
+/* ==========================================================================
+   9. FOOTER
+   ========================================================================== */
+.footer {
+    padding: 40px 0;
+    text-align: center;
+    background: transparent;
+    color: var(--text-muted);
+}
+
+.social-links {
+    margin-top: 20px;
+}
+
+.social-links a {
+    color: var(--text-muted);
+    text-decoration: none;
+    margin: 0 15px;
+    transition: var(--transition-smooth);
+}
+
+.social-links a:hover {
+    color: #fff;
+}
+
+/* ==========================================================================
+   10. MEDIA QUERIES
+   ========================================================================== */
+@media screen and (max-width: 1024px) {
+    .char-img {
+        display: none !important;
+    }
+}
+
+@media screen and (max-width: 768px) {
+    .nav-links {
+        display: none;
+    }
+    
+    .rules-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .enlistment-wrapper {
+        padding: 30px 20px;
+    }
+
+    .form-grid, .form-grid-3 {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .enlistment-header {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .stamp {
+        position: static;
+        margin: 0 auto 20px;
+        display: table;
+        transform: rotate(-5deg);
+    }
+    
+    .section-title {
+        font-size: 2rem;
+    }
+    
+    .main-title {
+        font-size: 4rem;
+    }
+
+    button, input, select {
+        min-height: 44px;
+    }
+}
